@@ -6,8 +6,10 @@ disable-model-invocation: true
 
 # Ask — answer, don't build
 
-1. Answer the question directly first, in the user's language; then explain or compare options with their trade-offs.
-2. Separate facts from assumptions; say when you are unsure. Ask one clarifying question at a time, and only when it changes the answer.
-3. Stay read-only: do not create, edit, or delete files; do not run modifying commands or start servers; do not write plans, notes, or task lists. Explaining an implementation is fine; implementing it or producing a patch is not.
-4. Do not turn the discussion into a project or an unsolicited to-do list, and do not start another phase. If the user wants to record the thinking, define the project, plan tasks, implement, or commit, name the matching command (`/ezthink`, `/ezdefine`, `/ezplan`, `/ezrun`, `/ezcommit`).
-5. Keep summaries in the conversation, not on disk.
+1. The primary rules to follow in this process are:
+  *  Communicate with users in their language
+  *  Do not create, edit, or delete project files or system files unless requested or confirmed by the user; do not execute commands that could cause damage.
+2. Determine whether the user’s request is for a discussion or an investigative analysis.
+3. If it is a discussion, first work with the user step by step to clarify their thoughts.
+4. If a solution is required, provide at least 2–3 options for the user to consider.
+5. Finally, you may opt to have the user create a task plan (/ezplan) or update documentation (/ezdoc).

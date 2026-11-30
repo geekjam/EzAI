@@ -6,8 +6,11 @@ disable-model-invocation: true
 
 # Run — execute the plan
 
-1. Review `.task/` for unfinished tasks (if `.task/` does not exist, say so and suggest `/ezplan`). Discuss anything unclear or ambiguous until you agree, one question at a time.
-2. Execute the task steps in order, strictly following the directory layout in `FileTree.md` and the rules in `Standards.md`. If you find a step that is already done, ask the user whether to continue or mark it completed — never silently skip it.
-3. Update the task file: mark each step `[~]` while working and `[x]` when done.
-4. Run the `ezdefine` phase to sync the docs with reality (architecture, framework versions, project description). If that changes the plan, update the task file and finish the new steps first.
-5. Archive the task file once every step is `[x]`: move it to `.task/archive/` (create that folder if it does not exist) keeping the same filename (`git mv` when the project is a Git repository) and report the archive path. Leave unfinished or blocked files in `.task/`.
+1. The primary rule to follow in this process is:
+  *  Communicate with users in their language
+2. Check the `.task/` directory for any uncompleted tasks (if `.task/` does not exist, please explain and suggest using `/ezplan` to plan tasks or `/ezdoc` to initialize basic project documentation).
+3. Analyze the outstanding tasks and discuss any unclear or ambiguous points until consensus is reached, addressing only one issue at a time.
+4. Execute task steps in order, strictly following the directory structure in `FileTree.md` and the rules in `Standards.md`. If you find that a step has already been completed, ask the user whether to proceed or mark it as complete—never skip the step by default.
+5. Update the task file: Mark each step as `[~]` during execution and as `[x]` upon completion (For large tasks, it is recommended to report task completion status in chunks).
+6. Re-check the documentation using `ezdoc`: Verify against the code, update any changes, correct errors, and remove outdated, duplicate, or redundant content. Concise and accurate is better than comprehensive. If this results in a change to the plan, update the task file and prioritize completing the new steps.
+7. Once all steps are marked as `[x]`, archive the task file: Move it to `.task/archive/` (create the folder if it does not exist), retain the original filename (if the project is a Git repository, use `git mv`), and report the archive path. Keep incomplete or blocked files in `.task/`. 

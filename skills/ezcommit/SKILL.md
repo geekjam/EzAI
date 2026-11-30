@@ -6,12 +6,12 @@ disable-model-invocation: true
 
 # Commit — make the commit
 
-1. Check that the current directory is a Git repository. If not, ask whether to initialize one; if the user declines, stop.
-2. Default scope: the most recently modified files plus newly added, uncommitted files. Confirm this scope with the user first.
-3. If `Standards.md` defines commit guidelines, follow them.
-4. Before committing, show the planned commit message and the file list.
-5. Ask whether to commit only or commit and push. After a commit-only run, report the commit details.
-
-Ask one question at a time.
-
-Never mention AI authorship in the commit (`Co-Authored-By`, "Generated with", tool names).
+1. The primary rules to follow in this process are:
+  *  Communicate with users in their language
+  *  Do not create, edit, or delete project files or system files unless requested or confirmed by the user; do not execute commands that could cause damage.
+  * Never include information about AI-generated content in commits (`Co-Authored-By`, “Generated with,” tool names, etc.).
+2. Check whether the current directory is a Git repository. If not, ask if the user wants to initialize one; if the user declines, stop.
+3. Default scope: recently modified files and newly added files that have not yet been committed. First, confirm this scope with the user.
+4. If `Standards.md` defines commit guidelines, follow those guidelines.
+5. Before committing, display a summary of the planned commit and a list of files.
+6. Ask whether to commit only or to commit and push. After the commit is complete, report the commit details.

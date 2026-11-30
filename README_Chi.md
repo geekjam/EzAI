@@ -1,6 +1,6 @@
 # 简单易用 AI 工作流（skills）
 
-六个 Agent Skill + 斜杠命令：`/ezask`、`/ezthink`、`/ezdefine`、`/ezplan`、`/ezrun`、`/ezcommit`。装一次到你的 agent 的 skills / 命令目录，之后任何项目都能用。
+五个 Agent Skill + 斜杠命令：`/ezask`、`/ezdoc`、`/ezplan`、`/ezrun`、`/ezcommit`。装一次到你的 agent 的 skills / 命令目录，之后任何项目都能用。
 
 所有命令都带 `ez` 前缀，避免与宿主工具自带命令撞名（很多工具本身就占用 `/plan` 或 `/commit`）。
 
@@ -24,7 +24,7 @@
 
 没有命令模板机制的 agent 也能用：用自然语言点名 skill（“使用 `ezplan` skill”）。安装或修改文件后重载或重启 agent。
 
-- 无需构建、无需包管理器。唯一可选的运行时是 `ezthink` 的预览服务（Python 3.9+，仅标准库）。
+- 无需构建、无需包管理器、无运行时依赖。
 
 ---
 
@@ -33,15 +33,14 @@
 | 命令 | Skill | 做什么 | 产出 |
 |---|---|---|---|
 | `/ezask` | `ezask` | 只读问答与讨论，绝不写文件 | — |
-| `/ezthink` | `ezthink` | 一问一答画出实时脑图，最后整理成愿景文档 | `Think.md` |
-| `/ezdefine` | `ezdefine` | 明确目标、技术栈、结构、规范 | `README.md`、`FileTree.md`、`Standards.md`，可选 `API.md` |
+| `/ezdoc` | `ezdoc` | 空项目一步步建文档；已有代码项目先检测、再逐条核对更新 | `README.md`、`FileTree.md`、`Standards.md`，可选 `API.md` |
 | `/ezplan` | `ezplan` | 把目标拆成有序、可勾选的步骤 | `.task/NNN.<english-task-name>.md` |
 | `/ezrun` | `ezrun` | 执行未完成的任务清单并回写状态 | 代码 + 任务清单，完成即归档 |
 | `/ezcommit` | `ezcommit` | 生成提交，询问是否推送 | Git 提交 |
 
 命令后的参数会附加到 skill 指令后面，例如 `/ezplan user login`、`/ezrun 003`、`/ezask "为什么这里用 SQLite？"`。
 
-流程：**`/ezthink` → `/ezdefine` → `/ezplan` → `/ezrun` → `/ezcommit`**；发现实现与文档有偏差时回到 `/ezdefine`（`/ezrun` 结束时自动做一次）。
+流程：**`/ezdoc` → `/ezplan` → `/ezrun` → `/ezcommit`**；发现实现与文档有偏差时回到 `/ezdoc`（`/ezrun` 结束时自动做一次）。
 
 ---
 
@@ -52,12 +51,9 @@ EzAI/
 ├── skills/
 │   ├── ezask/SKILL.md
 │   ├── ezcommit/SKILL.md
-│   ├── ezdefine/SKILL.md
+│   ├── ezdoc/SKILL.md
 │   ├── ezplan/SKILL.md
-│   ├── ezrun/SKILL.md
-│   └── ezthink/
-│       ├── SKILL.md
-│       └── preview/          # 实时脑图预览服务（Python 标准库）
+│   └── ezrun/SKILL.md
 ├── prompts/                  # /ezask … /ezcommit（极薄包装，不写路径）
 │   └── ezask.md
 ├── AGENT_CONTEXT.md          # 可选上下文提示：skills 在哪、绝不自动执行
@@ -78,8 +74,8 @@ EzAI/
 
 ```
 <agent 目录>/
-├── skills/{ezask,ezthink,ezdefine,ezplan,ezrun,ezcommit}/
-├── prompts/{ezask,ezthink,ezdefine,ezplan,ezrun,ezcommit}.md
+├── skills/{ezask,ezdoc,ezplan,ezrun,ezcommit}/
+├── prompts/{ezask,ezdoc,ezplan,ezrun,ezcommit}.md
 └── AGENT_CONTEXT.md          # 或把内容追加到 agent 的上下文文件
 ```
 
@@ -124,6 +120,6 @@ EzAI/
 
 1. **一个阶段一个 skill** —— 职责单一，一分钟能读完。
 2. **只能显式进入** —— 不自动触发、不会意外改文件；`/ezask` 保证只读。
-3. **先问清楚再动手** —— `/ezthink`、`/ezdefine`、`/ezplan` 禁止改代码，每次只问一个问题，并给出推荐答案。
-4. **执行后回写文档并归档** —— `/ezrun` 收尾会再跑一次 `/ezdefine`，并把已完成任务移入 `.task/archive/`，文档、代码与历史保持一致。
-5. **核心零依赖** —— 纯 Markdown，外加一个可选的 Python 预览。
+3. **先问清楚再动手** —— `/ezdoc`、`/ezplan` 禁止改代码，每次只问一个问题，并给出推荐答案。
+4. **执行后回写文档并归档** —— `/ezrun` 收尾会用 `/ezdoc` 复核文档（更新、纠正、精简），并把已完成任务移入 `.task/archive/`，文档、代码与历史保持一致。
+5. **核心零依赖** —— 纯 Markdown，无需包管理器。
