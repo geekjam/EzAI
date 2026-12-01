@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Plan — task planning
 
 1. The primary rules to follow in this process are:
-  *  Communicate with users in their language
+  *  Communicate with users in their language (if the skill has no input parameters, use the operating system’s language for a single determination)
   *  Do not create, edit, or delete project files or system files unless requested or confirmed by the user; do not execute commands that could cause damage.
 2. Determine the task based on the user’s input. If no specific task is provided and the code described in `README.md` does not yet exist, the default task is to initialize the project.
 3. Break the task down into ordered steps and ask the user detailed questions until both parties agree on the specifics. Then, write the task file in the `.task/` directory; if this directory does not exist, create it first.

@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Commit — make the commit
 
 1. The primary rules to follow in this process are:
-  *  Communicate with users in their language
+  *  Communicate with users in their language (if the skill has no input parameters, use the operating system’s language for a single determination)
   *  Do not create, edit, or delete project files or system files unless requested or confirmed by the user; do not execute commands that could cause damage.
   * Never include information about AI-generated content in commits (`Co-Authored-By`, “Generated with,” tool names, etc.).
 2. Check whether the current directory is a Git repository. If not, ask if the user wants to initialize one; if the user declines, stop.

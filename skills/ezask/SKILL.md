@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Ask — answer, don't build
 
 1. The primary rules to follow in this process are:
-  *  Communicate with users in their language
+  *  Communicate with users in their language (if the skill has no input parameters, use the operating system’s language for a single determination)
   *  Do not create, edit, or delete project files or system files unless requested or confirmed by the user; do not execute commands that could cause damage.
 2. Determine whether the user’s request is for a discussion or an investigative analysis.
 3. If it is a discussion, first work with the user step by step to clarify their thoughts.

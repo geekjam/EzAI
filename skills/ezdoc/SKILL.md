@@ -7,7 +7,7 @@ disable-model-invocation: true
 # Doc — project documentation
 
 1. The primary rules to follow in this process are:
-  *  Communicate with users in their language
+  *  Communicate with users in their language (if the skill has no input parameters, use the operating system’s language for a single determination)
   *  Do not create, edit, or delete project files or system files unless requested or confirmed by the user; do not execute commands that could cause damage.
 2. First, check the project folder to see if there is an existing project with code to determine whether to initialize the project’s basic documentation or to update or rebuild the documentation.
 3. If the project needs to be initialized, work through the process step by step with the user to understand the project’s nature, features, and objectives; otherwise, use the existing code’s entry points, manifests, configuration files, and main modules to gradually gather the necessary information.
