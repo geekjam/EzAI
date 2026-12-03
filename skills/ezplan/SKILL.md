@@ -18,3 +18,4 @@ disable-model-invocation: true
   - Completed files will be moved to `.task/archive/`; please treat them as read-only history.
 4. For development tasks, ask the user for further details on how to plan testing.
 5. Ask the user whether to run `/ezcommit` to commit the code once the task is fully completed; after confirmation, note this in the task file.
+6. Once the task file is created, you may suggest that the user use `/ezrun` to start executing the task (do not start the task yourself; strictly follow the use of `/ezrun`).
